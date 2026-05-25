@@ -1,0 +1,10 @@
+(defpoll lyrics :interval "250ms" `cat /home/mat/code/py/pylrc/updating_lyric.txt`)
+
+(defwidget lyrics-widget []
+  (label :text lyrics))
+
+(defwindow lyrics-window
+  :monitor 0
+  :geometry (geometry :x "0" :y "0" :width "1px" :height "50px" :anchor "top left")
+  :stacking "bottom"
+  (lyrics-widget))
