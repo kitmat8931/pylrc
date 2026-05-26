@@ -42,10 +42,11 @@ def main():
     manager = Playerctl.PlayerManager()
     player = None
 
-    past_title = None
-    past_lyric = None
+    past_title     = None
     past_exception = None
-    synced_lyrics = {}
+    past_lyric     = None
+    current_lyric  = None
+    synced_lyrics  = {}
 
     while True:
         time.sleep(0.25)
