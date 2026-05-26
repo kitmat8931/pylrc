@@ -40,6 +40,7 @@ def listener():
 
 def main():
     manager = Playerctl.PlayerManager()
+    player = None
 
     past_title = None
     past_lyric = None
@@ -53,6 +54,10 @@ def main():
             if player_name.name == "spotify":
                 player = Playerctl.Player.new_from_name(player_name)
                 break
+
+        # Wait for spotify to open
+        if player == None:
+            continue
 
         current_song = {
             "title": player.get_title(),
@@ -82,7 +87,7 @@ def main():
             except KeyError as e:
                 print("Lyrics not found")
                 with open("log.txt", "a") as f:
-                    f.write(f"{e}\n")
+                    f.write(f"{time.ctime()}: {e} - ")
                     f.write(f"{get_lyrics["message"]} {get_lyrics["statusCode"]}\n")
                 print()
                 continue
@@ -115,7 +120,7 @@ def main():
                 print(e)
                 # print(get_lyrics)
                 with open("log.txt", "a") as f:
-                    f.write(f"{e}\n")
+                    f.write(f"{time.ctime()}: {e}\n")
                 with open("updating_lyric.txt", "w") as f:
                     f.write("")
             past_exception = f"{e}"
